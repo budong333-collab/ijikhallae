@@ -1,0 +1,27 @@
+name: 지난 공고 쌓기
+on:
+  push:
+    branches: [main]
+    paths: [jobs.json, merge.py, .github/workflows/history.yml]
+permissions:
+  contents: write
+concurrency: history
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for n in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 merge.py
+            git add history.json
+            git diff --cached --quiet && exit 0
+            git commit -qm "지난 공고 쌓기 $(TZ=Asia/Seoul date +%F)"
+            git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
