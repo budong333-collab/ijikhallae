@@ -1,4 +1,4 @@
-# 이직이필요할때by한양쭈구리
+# 이직어때by한양쭈구리
 
 [사이트 열기](https://headless-wwgacscggju-budong333-1409.wix-site-host.com)
 
