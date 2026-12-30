@@ -25,6 +25,7 @@ def plain(s):
 
 
 def rows(page, grade):
+    page = re.sub(r'<!--.*?-->', ' ', page, flags=re.S)
     for row in re.findall(r'<tr[^>]*>(.*?)</tr>', page, re.S):
         m = re.search(r'amode=view&(?:amp;)?idx=(\d+)', row)
         c = [plain(x) for x in re.findall(r'<t[hd][^>]*>(.*?)</t[hd]>', row, re.S)]
