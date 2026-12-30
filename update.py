@@ -63,4 +63,5 @@ if __name__ == '__main__':
     try:
         main()
     except Exception as e:
-        sys.exit(f'실패: {e} (이전 공고를 그대로 둡니다)')
+        print(f'::error::{type(e).__name__}: {e} (이전 공고를 그대로 둡니다)')
+        sys.exit(1)
