@@ -2,7 +2,7 @@ name: 지난 공고 쌓기
 on:
   push:
     branches: [main]
-    paths: [jobs.json, merge.py, .github/workflows/history.yml]
+    paths: [jobs.json, "freq/**", .github/workflows/history.yml]
 permissions:
   contents: write
 concurrency: history
@@ -17,8 +17,8 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for n in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
-            python3 merge.py
-            git add history.json
+            node freq/update.cjs
+            git add freq.json
             git diff --cached --quiet && exit 0
             git commit -qm "지난 공고 쌓기 $(TZ=Asia/Seoul date +%F)"
             git push -q origin HEAD:main && exit 0
